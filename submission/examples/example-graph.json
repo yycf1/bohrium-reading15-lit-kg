@@ -1,0 +1,116 @@
+{
+ "example": true,
+ "note": "示例输出（不是正式案例结果）：演示节点/边/对齐/查询的字段形状。引文来自 mini 语料，字段说明见 references/fields.md。",
+ "nodes": [
+  {
+   "label": "PCA",
+   "type": "method",
+   "canonical": true,
+   "cross_paper": false,
+   "evidence": [
+    {
+     "source_id": "S1",
+     "paragraph_id": "P1",
+     "quote": "We applied principal component analysis (PCA) to reduce dimensionality of the expression matrix."
+    }
+   ],
+   "merge_evidence": null
+  },
+  {
+   "label": "Kaplan-Meier",
+   "type": "method",
+   "canonical": true,
+   "cross_paper": true,
+   "merge_evidence": {
+    "rule": "same normalized surface + same class set (concept-level entity)",
+    "per_paper_paragraphs": {
+     "S1": [
+      "P13"
+     ],
+     "S2": [
+      "P7"
+     ]
+    }
+   },
+   "evidence": [
+    {
+     "source_id": "S1",
+     "paragraph_id": "P13",
+     "quote": "Survival curves were plotted using Kaplan–Meier methods and compared by log-rank test."
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source_label": "astrocytoma",
+   "source_type": "disease",
+   "target_label": "PCA",
+   "target_type": "method",
+   "relation": "studied_with",
+   "evidence_strength": "co-mention",
+   "evidence": [
+    {
+     "source_id": "S1",
+     "paragraph_id": "P2",
+     "quote": "The PCA model explained 72% of variance on the TCGA cohort."
+    }
+   ]
+  }
+ ],
+ "entity_alignment": {
+  "merged": [
+   {
+    "canonical_surface": "Kaplan-Meier",
+    "class": [
+     "method"
+    ],
+    "merge_rule": "same normalized surface + same class set",
+    "n_mentions": 3
+   }
+  ],
+  "kept_separate": [
+   {
+    "surface": "PCA",
+    "rule": "abbreviation collision: same short form, different expansions",
+    "detail": {
+     "S1": "principal component analysis",
+     "S2": "Platelet count analysis"
+    }
+   }
+  ],
+  "conflicts": [
+   {
+    "surface": "PCA",
+    "resolution": "kept_separate",
+    "needs_human_review": true,
+    "rule": "same abbreviation expanded differently in the two papers"
+   }
+  ]
+ },
+ "queries": [
+  {
+   "question": "which papers mention PCA",
+   "answer": {
+    "type": "mention_lookup",
+    "target": "pca",
+    "total": 2,
+    "matches": [
+     {
+      "source_id": "S1",
+      "paragraph_id": "P1",
+      "surface": "PCA",
+      "type": "method",
+      "supporting_evidence": [
+       {
+        "source_id": "S1",
+        "paragraph_id": "P1",
+        "quote": "We applied principal component analysis (PCA) to reduce dimensionality of the expression matrix."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
